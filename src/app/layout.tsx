@@ -7,7 +7,8 @@ export const metadata: Metadata = {
     default: 'Janus',
     template: '%s | Janus',
   },
-  description: 'Documentation, blog posts, and governance notes for Janus.',
+  description:
+    'Janus is a worldwide, sovereign, vendor-neutral identity platform — yours to hold, independent of any single vendor.',
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

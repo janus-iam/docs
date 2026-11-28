@@ -18,3 +18,40 @@ html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
+
+/* Home / blog: same ground as docs & governance */
+#nd-home-layout {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-fd-card);
+  color: var(--color-fd-foreground);
+}
+
+#nd-home-layout::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+#nd-home-layout > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating pill header with frosted glass */
+#nd-nav > *:first-child {
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--color-fd-border) 80%, transparent);
+  background-color: color-mix(in oklab, var(--color-fd-card) 55%, transparent) !important;
+  box-shadow: 0 8px 40px -18px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+#nd-nav:has([data-open], [data-state='open'], [aria-expanded='true']) > *:first-child {
+  border-radius: 1.25rem;
+}
