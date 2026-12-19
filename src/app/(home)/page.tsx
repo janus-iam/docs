@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { accountSignupUrl } from '@/lib/shared';
 import { blog } from '@/lib/source';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
@@ -83,14 +84,14 @@ export default function HomePage() {
 
         <div className="mt-12 flex flex-wrap items-center gap-8 animate-[fade-up_0.8s_ease_0.18s_both]">
           <a
-            href="#ecosystem"
+            href={accountSignupUrl}
             className="group inline-flex items-center gap-3 text-sm font-medium tracking-wide"
           >
             <span className="border-b border-neutral-950 pb-0.5 transition-opacity group-hover:opacity-60">
-              Explore the ecosystem
+              Create your account now and benefit from an ecosystem later
             </span>
-            <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5">
-              ↓
+            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+              →
             </span>
           </a>
           <Link
