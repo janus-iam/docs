@@ -60,8 +60,13 @@ async function rewriteLinks(markdown: string, project: Project, used: Set<string
   const replacements = [...markdown.matchAll(/(!?\[[^\]\n]*\]\()([^\s)]+)([^\n)]*\))|(<img\b[^>]*?\bsrc=["'])([^"']+)(["'])|(^\s*\[[^\]\n]+\]:\s*)([^\s]+)()/gm)];
   for (const match of replacements.reverse()) {
     const target = match[2] ?? match[5] ?? match[8];
+    const prefix = match[1] ?? match[4] ?? match[7];
+    if (!target || !prefix) continue;
     if (/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(target)) continue;
-    const [, pathname, suffix = ''] = /^([^?#]*)(.*)$/.exec(target)!;
+    const parts = /^([^?#]*)(.*)$/.exec(target);
+    const pathname = parts?.[1];
+    const suffix = parts?.[2] ?? '';
+    if (!pathname) continue;
     const relative = path.posix.normalize(decodeURIComponent(pathname));
     if (!relative || relative.startsWith('../') || relative === '..') {
       throw new Error(`Invalid link in ${project.repository} README: ${target}`);
@@ -78,7 +83,7 @@ async function rewriteLinks(markdown: string, project: Project, used: Set<string
         ? `/docs/${page.slug}${suffix}`
         : `https://github.com/janus-iam/${project.repository}/blob/${project.ref}/${relative.split('/').map(encodeURIComponent).join('/')}${suffix}`;
     }
-    const start = match.index! + (match[1] ?? match[4] ?? match[7]).length;
+    const start = match.index! + prefix.length;
     markdown = markdown.slice(0, start) + replacement + markdown.slice(start + target.length);
   }
   return markdown;
