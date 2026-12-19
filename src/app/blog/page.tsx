@@ -20,28 +20,28 @@ export default function BlogIndexPage() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-(--fd-layout-width) px-4 pt-8 pb-16 md:pt-12">
-      <div className="mb-8 rounded-2xl border bg-fd-card px-6 py-8 md:px-10 md:py-12">
+    <main className="mx-auto w-full max-w-(--fd-layout-width) px-4 py-12">
+      <div className="mb-10 max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight">Blog</h1>
-        <p className="mt-3 max-w-xl text-fd-muted-foreground">
+        <p className="mt-2 text-fd-muted-foreground">
           Notes on sign-in, email masking, authenticator apps, and the security signature.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {posts.map((post) => {
           const parsed = Date.parse(post.data.pubDate ?? '');
           return (
             <Link
               key={post.url}
               href={post.url}
-              className="group flex flex-col rounded-2xl border bg-fd-card p-4 shadow-sm transition-colors hover:bg-fd-accent"
+              className="flex flex-col rounded-lg border p-5 transition-colors hover:bg-fd-muted"
             >
               <p className="font-medium">{post.data.title}</p>
-              <p className="mt-1 text-sm text-fd-muted-foreground group-hover:text-fd-accent-foreground">
-                {post.data.description}
-              </p>
+              <p className="mt-2 text-sm text-fd-muted-foreground">{post.data.description}</p>
               {!Number.isNaN(parsed) && (
-                <p className="mt-auto pt-4 text-xs text-fd-primary">{dateFormat.format(parsed)}</p>
+                <p className="mt-auto pt-4 text-xs text-fd-muted-foreground">
+                  {dateFormat.format(parsed)}
+                </p>
               )}
             </Link>
           );

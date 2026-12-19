@@ -46,7 +46,8 @@ In the project, you can see:
 
 | Route                     | Description                                            |
 | ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | Landing page and blog. Top bar links live in `lib/layout.shared.tsx`. |
+| `app/(home)`              | Landing page. Top bar links live in `lib/layout.shared.tsx`. |
+| `app/blog`                | Blog index and posts, using the default Fumadocs home layout. |
 | `app/docs`                | Documentation. Sidebar sections are per component.     |
 | `app/governance`          | Governance notes (realms, disabled features, data).    |
 | `app/api/search/route.ts` | The Route Handler for search.                          |
