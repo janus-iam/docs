@@ -33,16 +33,16 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
   const MDX = page.data.body;
 
   return (
-    <article className="mx-auto flex w-full max-w-[900px] flex-col gap-6 px-4 py-8">
-      <header className="flex flex-col items-start gap-4 rounded-xl border bg-fd-card px-4 pt-3.5 pb-6 text-fd-card-foreground shadow-inner">
+    <article className="mx-auto flex w-full max-w-[900px] flex-col gap-8 px-4 py-10">
+      <header className="flex flex-col items-start gap-3">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground"
+          className="inline-flex items-center gap-2 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
         >
           <CornerLeftUpIcon className="size-3.5" />
           Back to Blog
         </Link>
-        <h1 className="text-2xl font-semibold">{page.data.title}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">{page.data.title}</h1>
         {page.data.description && (
           <p className="text-fd-muted-foreground">{page.data.description}</p>
         )}
@@ -60,9 +60,9 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
         />
       </DocsBody>
       {(newer || older) && (
-        <nav className="grid gap-2 border-t pt-6 sm:grid-cols-2">
+        <nav className="grid gap-3 border-t pt-6 sm:grid-cols-2">
           {older ? (
-            <Link href={older.url} className="rounded-xl border p-4 hover:bg-fd-accent">
+            <Link href={older.url} className="rounded-lg border p-4 transition-colors hover:bg-fd-muted">
               <p className="text-xs text-fd-muted-foreground">Older</p>
               <p className="font-medium">{older.data.title}</p>
             </Link>
@@ -70,7 +70,10 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
             <span />
           )}
           {newer ? (
-            <Link href={newer.url} className="rounded-xl border p-4 text-end hover:bg-fd-accent">
+            <Link
+              href={newer.url}
+              className="rounded-lg border p-4 text-end transition-colors hover:bg-fd-muted"
+            >
               <p className="text-xs text-fd-muted-foreground">Newer</p>
               <p className="font-medium">{newer.data.title}</p>
             </Link>
