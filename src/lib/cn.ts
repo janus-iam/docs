@@ -1,1 +1,1 @@
-export { cn } from 'cn';
+export { cn } from '@janus-iam/ui/lib/utils';
