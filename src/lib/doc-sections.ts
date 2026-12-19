@@ -31,7 +31,7 @@ export const docSections = [
   },
   {
     title: 'Domus',
-    description: 'Coming soon. Account portal. Early TypeScript scaffold, not wired to Keycloak.',
+    description: 'The Janus account portal and event worker.',
     url: '/docs/domus',
   },
   {

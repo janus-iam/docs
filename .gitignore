@@ -3,6 +3,8 @@
 
 # generated content
 .source
+/.generated/
+/public/projects/
 
 # test & build
 /coverage

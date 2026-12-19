@@ -15,6 +15,28 @@ yarn dev
 
 Open http://localhost:3000 with your browser to see the result.
 
+## Project README pages
+
+The Identicons, Domus, Container and CaaS pages are generated from their project
+READMEs. Edit the README in the project repository to change the page content.
+The mapping, repository names and fallback revisions live in
+`scripts/readme-projects.ts`. CaaS is checked out locally as `kac`.
+
+Run `bun run dev` to synchronize on startup and watch for changes. Run
+`bun run sync:readmes` to synchronize once. The build and type-check commands
+also synchronize first.
+
+The synchronizer writes pages to `.generated/docs` and copies relative image
+and other asset references to `public/projects/<repository>/`. External URLs
+are preserved. Page titles, descriptions and sidebar settings come from each
+page's `meta.json` in `content/docs`. Other documentation pages remain
+editable in `content/docs`.
+
+When a sibling checkout is absent, synchronization fetches the README and its
+assets from the configured GitHub revision. Set the revision in
+`readme-projects.ts` to a commit SHA for reproducible standalone builds.
+Standalone builds need network access to GitHub.
+
 ## Explore
 
 In the project, you can see:

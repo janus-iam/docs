@@ -1,6 +1,6 @@
 {
   "title": "Domus",
-  "description": "Coming soon. Account portal scaffold.",
+  "description": "The Janus account portal and event worker.",
   "icon": "House",
   "root": true,
   "pages": ["index"]
