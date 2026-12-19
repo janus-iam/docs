@@ -42,9 +42,9 @@ const ecosystem = [
     href: '/docs/mail-proxy',
   },
   {
-    title: 'CaaS',
+    title: 'KaC',
     description: 'How Janus is shaped and kept honest — written down, reviewable, repeatable.',
-    href: '/docs/caas',
+    href: '/docs/kac',
   },
   {
     title: 'Container',

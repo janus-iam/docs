@@ -5,9 +5,9 @@ export const docSections = [
     url: '/docs/identicon',
   },
   {
-    title: 'CaaS',
+    title: 'KaC',
     description: 'OpenTofu configuration for Keycloak',
-    url: '/docs/caas',
+    url: '/docs/kac',
   },
   {
     title: 'Container',

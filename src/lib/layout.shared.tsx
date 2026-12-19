@@ -5,7 +5,7 @@ import { appName, gitConfig } from './shared';
 
 const sectionIcons = {
   Identicons: <ScanFace />,
-  CaaS: <Blocks />,
+  KaC: <Blocks />,
   Container: <Container />,
   Events: <Radio />,
   'Mail proxy': <Mail />,

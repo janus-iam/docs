@@ -17,10 +17,10 @@ Open http://localhost:3000 with your browser to see the result.
 
 ## Project README pages
 
-The Identicons, Domus, Container and CaaS pages are generated from their project
+The Identicons, Domus, Container and KaC pages are generated from their project
 READMEs. Edit the README in the project repository to change the page content.
 The mapping, repository names and fallback revisions live in
-`scripts/readme-projects.ts`. CaaS is checked out locally as `kac`.
+`scripts/readme-projects.ts`. KaC is checked out locally as `kac`.
 
 Run `bun run dev` to synchronize on startup and watch for changes. Run
 `bun run sync:readmes` to synchronize once. The build and type-check commands
