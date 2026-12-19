@@ -10,8 +10,7 @@
     "lint": "oxlint"
   },
   "dependencies": {
-    "allo-font": "^1.0.3",
-    "cn": "^0.5.2",
+    "@janus-iam/ui": "0.1.1",
     "fumadocs-core": "16.19.5",
     "fumadocs-mdx": "15.6.4",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.5",
@@ -23,6 +22,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@janus-iam/config": "0.1.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
