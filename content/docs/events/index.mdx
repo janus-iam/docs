@@ -14,4 +14,32 @@ description: Keycloak events from Kete into four NATS JetStream streams, then Cl
 
 Kete puts the event kind, written in kebab case, into the subject. Archive subjects look like `keycloak.archive.login.events`. Alert subjects look like `keycloak.alerts.login.events`. Each kind lands in the matching stream.
 
+## Domus event handlers
+
+Domus runs a separate `nats-event-handler` process for each alert kind. Each process pulls from its durable JetStream consumer and uses the shared application database for optional user lookup. Archive streams continue to ClickHouse through Redpanda Connect.
+
+![Domus alert processing flow](/diagrams/domus-events.svg)
+
+<details>
+<summary>Mermaid source</summary>
+
+```mermaid
+flowchart TD
+  K[Kete] --> J[NATS JetStream]
+  J --> E[KEYCLOAK_ALERTS_EVENTS]
+  J --> A[KEYCLOAK_ALERTS_ADMIN_EVENTS]
+  E --> WE[Domus · ALERTS_EVENT]
+  A --> WA[Domus · ALERTS_ADMIN]
+  WE --> L[Log event]
+  WA --> P[Process user creation]
+  P --> L
+  L --> R{Processing successful?}
+  R -->|Yes| D[ACK]
+  R -->|No| F[NAK]
+```
+
+</details>
+
+The event worker logs each message. The admin worker also processes user creation events. Successful processing is acknowledged, and processing failures are negatively acknowledged for redelivery. A new durable starts with new messages, while an existing durable resumes from its checkpoint.
+
 Local check from that repository: `docker compose up -d`, then `bun install` and `bun start`. `./scripts/trigger-and-verify.sh` is the verify script.
