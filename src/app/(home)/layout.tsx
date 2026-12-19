@@ -8,6 +8,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <HomeLayout
       {...base}
+      className="janus-home"
       nav={{
         ...base.nav,
         transparentMode: 'always',
