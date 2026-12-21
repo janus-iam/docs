@@ -1,5 +1,17 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@janus-iam/ui/components/card';
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@janus-iam/ui/components/empty';
 import { blog } from '@/lib/source';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
@@ -27,26 +39,40 @@ export default function BlogIndexPage() {
           Notes on sign-in, email masking, authenticator apps, and the security signature.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {posts.map((post) => {
-          const parsed = Date.parse(post.data.pubDate ?? '');
-          return (
-            <Link
-              key={post.url}
-              href={post.url}
-              className="flex flex-col rounded-lg border p-5 transition-colors hover:bg-fd-muted"
-            >
-              <p className="font-medium">{post.data.title}</p>
-              <p className="mt-2 text-sm text-fd-muted-foreground">{post.data.description}</p>
-              {!Number.isNaN(parsed) && (
-                <p className="mt-auto pt-4 text-xs text-fd-muted-foreground">
-                  {dateFormat.format(parsed)}
-                </p>
-              )}
-            </Link>
-          );
-        })}
-      </div>
+      {posts.length === 0 ? (
+        <Empty className="border border-dashed">
+          <EmptyHeader>
+            <EmptyTitle>No posts yet</EmptyTitle>
+            <EmptyDescription>Journal entries will show up here when published.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {posts.map((post) => {
+            const parsed = Date.parse(post.data.pubDate ?? '');
+            return (
+              <Link key={post.url} href={post.url} className="block h-full">
+                <Card
+                  size="sm"
+                  className="h-full rounded-lg py-0 transition-colors hover:bg-muted"
+                >
+                  <CardHeader className="gap-2 py-(--card-spacing)">
+                    <CardTitle className="text-base font-medium">{post.data.title}</CardTitle>
+                    <CardDescription className="text-sm text-fd-muted-foreground">
+                      {post.data.description}
+                    </CardDescription>
+                    {!Number.isNaN(parsed) && (
+                      <p className="pt-2 text-xs text-fd-muted-foreground">
+                        {dateFormat.format(parsed)}
+                      </p>
+                    )}
+                  </CardHeader>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </main>
   );
 }

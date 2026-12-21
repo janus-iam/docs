@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Separator } from '@janus-iam/ui/components/separator';
 import { accountSignupUrl } from '@/lib/shared';
 import { blog } from '@/lib/source';
 
@@ -103,7 +104,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-neutral-950/10">
+      <Separator className="bg-neutral-950/10" />
+
+      <section className="relative">
         <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-10 md:py-28">
           <div>
             <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
@@ -136,7 +139,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="ecosystem" className="relative scroll-mt-24 border-t border-neutral-950/10">
+      <Separator className="bg-neutral-950/10" />
+
+      <section id="ecosystem" className="relative scroll-mt-24">
         <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-10 md:py-28">
           <div>
             <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
@@ -171,7 +176,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-neutral-950/10">
+      <Separator className="bg-neutral-950/10" />
+
+      <section className="relative">
         <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-10 md:py-28">
           <div>
             <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
@@ -201,16 +208,19 @@ export default function HomePage() {
             </div>
           </div>
           <div>
-            <div className="flex items-end justify-between gap-4 border-b border-neutral-950/10 pb-4">
-              <h3 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
-                Journal
-              </h3>
-              <Link
-                href="/blog"
-                className="text-sm font-medium tracking-wide text-neutral-400 transition-colors hover:text-neutral-950"
-              >
-                All posts
-              </Link>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-end justify-between gap-4">
+                <h3 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
+                  Journal
+                </h3>
+                <Link
+                  href="/blog"
+                  className="text-sm font-medium tracking-wide text-neutral-400 transition-colors hover:text-neutral-950"
+                >
+                  All posts
+                </Link>
+              </div>
+              <Separator className="bg-neutral-950/10" />
             </div>
             <ul className="flex flex-col">
               {posts.map((post) => {
@@ -238,7 +248,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-neutral-950/10">
+      <Separator className="bg-neutral-950/10" />
+
+      <section className="relative">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16 md:flex-row md:items-end md:justify-between md:px-10 md:py-20">
           <div>
             <p className="text-[clamp(2.5rem,8vw,4.5rem)] font-semibold leading-none tracking-[-0.05em]">

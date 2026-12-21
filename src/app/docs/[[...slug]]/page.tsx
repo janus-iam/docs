@@ -1,3 +1,4 @@
+import { Separator } from '@janus-iam/ui/components/separator';
 import { source } from '@/lib/source';
 import {
   DocsBody,
@@ -30,12 +31,15 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
     <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={githubUrl}
-        />
+      <div className="flex flex-col gap-6 pb-6">
+        <div className="flex flex-row items-center gap-2">
+          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <ViewOptionsPopover
+            markdownUrl={markdownUrl}
+            githubUrl={githubUrl}
+          />
+        </div>
+        <Separator />
       </div>
       <DocsBody>
         <MDX

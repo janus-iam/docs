@@ -2,9 +2,13 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CornerLeftUpIcon } from 'lucide-react';
+import { buttonVariants } from '@janus-iam/ui/components/button';
+import { Card, CardDescription, CardHeader, CardTitle } from '@janus-iam/ui/components/card';
+import { Separator } from '@janus-iam/ui/components/separator';
 import { DocsBody } from 'fumadocs-ui/layouts/notebook/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
+import { cn } from '@/lib/cn';
 import { blog } from '@/lib/source';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
@@ -37,9 +41,12 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
       <header className="flex flex-col items-start gap-3">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+          className={cn(
+            buttonVariants({ variant: 'ghost', size: 'sm' }),
+            '-ml-2 text-fd-muted-foreground hover:text-fd-foreground',
+          )}
         >
-          <CornerLeftUpIcon className="size-3.5" />
+          <CornerLeftUpIcon data-icon="inline-start" className="size-3.5" />
           Back to Blog
         </Link>
         <h1 className="text-3xl font-semibold tracking-tight">{page.data.title}</h1>
@@ -60,22 +67,34 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
         />
       </DocsBody>
       {(newer || older) && (
-        <nav className="grid gap-3 border-t pt-6 sm:grid-cols-2">
+        <nav className="grid gap-3 sm:grid-cols-2">
+          <Separator className="col-span-full" />
           {older ? (
-            <Link href={older.url} className="rounded-lg border p-4 transition-colors hover:bg-fd-muted">
-              <p className="text-xs text-fd-muted-foreground">Older</p>
-              <p className="font-medium">{older.data.title}</p>
+            <Link href={older.url} className="block">
+              <Card
+                size="sm"
+                className="h-full rounded-lg py-0 transition-colors hover:bg-muted"
+              >
+                <CardHeader className="gap-1 py-(--card-spacing)">
+                  <CardDescription className="text-xs">Older</CardDescription>
+                  <CardTitle className="text-base font-medium">{older.data.title}</CardTitle>
+                </CardHeader>
+              </Card>
             </Link>
           ) : (
             <span />
           )}
           {newer ? (
-            <Link
-              href={newer.url}
-              className="rounded-lg border p-4 text-end transition-colors hover:bg-fd-muted"
-            >
-              <p className="text-xs text-fd-muted-foreground">Newer</p>
-              <p className="font-medium">{newer.data.title}</p>
+            <Link href={newer.url} className="block text-end">
+              <Card
+                size="sm"
+                className="h-full rounded-lg py-0 transition-colors hover:bg-muted"
+              >
+                <CardHeader className="gap-1 py-(--card-spacing)">
+                  <CardDescription className="text-xs">Newer</CardDescription>
+                  <CardTitle className="text-base font-medium">{newer.data.title}</CardTitle>
+                </CardHeader>
+              </Card>
             </Link>
           ) : (
             <span />
