@@ -1,3 +1,4 @@
+import { Separator } from '@janus-iam/ui/components/separator';
 import { governance } from '@/lib/source';
 import {
   DocsBody,
@@ -23,10 +24,13 @@ export default async function Page(props: PageProps<'/governance/[[...slug]]'>) 
     <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <ViewOptionsPopover
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/governance/${page.path}`}
-        />
+      <div className="flex flex-col gap-6 pb-6">
+        <div className="flex flex-row items-center gap-2">
+          <ViewOptionsPopover
+            githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/governance/${page.path}`}
+          />
+        </div>
+        <Separator />
       </div>
       <DocsBody>
         <MDX
