@@ -10,4 +10,23 @@ Janus records an event when something happens on an account, such as a sign-in, 
 - **History:** events are archived so there is a record of past activity.
 - **Alerts:** some events are also sent to [Domus](/docs/domus), the account portal, so it can react to them, for example when a new user is created.
 
-If Domus cannot process an alert, the alert is sent again.
+```mermaid
+flowchart TD
+  A[New activity] --> J[Event recorded]
+  J --> H[History]
+  J --> D[Alert to Domus]
+```
+
+## How Domus handles an alert
+
+There are two kinds of alerts: account activity and changes made by an administrator. If Domus cannot process an alert, the alert is sent again.
+
+```mermaid
+flowchart TD
+  U[Account activity] --> L[Alert recorded]
+  A[Admin change] --> N[New user handled]
+  N --> L
+  L --> Q{Did it work?}
+  Q -->|Yes| Done[Done]
+  Q -->|No| R[Sent again]
+```
