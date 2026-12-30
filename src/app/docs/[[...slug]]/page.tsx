@@ -24,7 +24,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const markdownUrl = getPageMarkdownUrl(page).url;
   const project = readmeProjects.find((item) => item.slug === params.slug?.[0]);
   const githubUrl = project
-    ? `https://github.com/janus-iam/${project.repository}/blob/${project.ref}/README.md`
+    ? `https://github.com/janus-iam/${project.repository}/blob/HEAD/README.md`
     : `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`;
 
   return (

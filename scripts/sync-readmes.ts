@@ -46,7 +46,7 @@ async function projectFile(project: Project, relative: string) {
     throw new Error(`Missing ${relative} in local project ${project.directory}`);
   }
   // Standalone builds can fetch the same files from the configured repository.
-  const url = `https://raw.githubusercontent.com/janus-iam/${project.repository}/${project.ref}/${relative.split('/').map(encodeURIComponent).join('/')}`;
+  const url = `https://raw.githubusercontent.com/janus-iam/${project.repository}/HEAD/${relative.split('/').map(encodeURIComponent).join('/')}`;
   const cached = remoteFiles.get(url);
   if (cached) return cached;
   const response = await fetch(url);
@@ -81,7 +81,7 @@ async function rewriteLinks(markdown: string, project: Project, used: Set<string
       const page = readmeProjects.find((item) => item.repository === project.repository && /^(?:README\.md)?$/i.test(relative));
       replacement = page
         ? `/docs/${page.slug}${suffix}`
-        : `https://github.com/janus-iam/${project.repository}/blob/${project.ref}/${relative.split('/').map(encodeURIComponent).join('/')}${suffix}`;
+        : `https://github.com/janus-iam/${project.repository}/blob/HEAD/${relative.split('/').map(encodeURIComponent).join('/')}${suffix}`;
     }
     const start = match.index! + prefix.length;
     markdown = markdown.slice(0, start) + replacement + markdown.slice(start + target.length);
