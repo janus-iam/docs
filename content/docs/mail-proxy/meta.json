@@ -1,6 +1,6 @@
 {
   "title": "Mail proxy",
-  "description": "Coming soon. Proxied email per connection.",
+  "description": "Coming soon. A separate email address for each site.",
   "icon": "Mail",
   "root": true,
   "pages": ["index"]

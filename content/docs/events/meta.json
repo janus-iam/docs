@@ -1,6 +1,6 @@
 {
   "title": "Events",
-  "description": "Keycloak events through Kete and NATS",
+  "description": "How Janus keeps track of account activity",
   "icon": "Radio",
   "root": true,
   "pages": ["index"]

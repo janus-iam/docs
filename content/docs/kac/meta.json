@@ -1,6 +1,6 @@
 {
   "title": "KaC",
-  "description": "OpenTofu configuration for Keycloak",
+  "description": "The settings behind Janus sign-in",
   "icon": "Blocks",
   "root": true,
   "pages": ["index"]

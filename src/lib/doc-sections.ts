@@ -1,42 +1,42 @@
 export const docSections = [
   {
     title: 'Identicons',
-    description: 'Deterministic SVG identicons',
+    description: 'Generated pictures that always look the same for the same person',
     url: '/docs/identicon',
   },
   {
     title: 'KaC',
-    description: 'OpenTofu configuration for Keycloak',
+    description: 'The settings behind Janus sign-in',
     url: '/docs/kac',
   },
   {
     title: 'Container',
-    description: 'The Janus Keycloak image',
+    description: 'The version of Keycloak that Janus runs',
     url: '/docs/container',
   },
   {
     title: 'Events',
-    description: 'Keycloak events through Kete and NATS',
+    description: 'How Janus keeps track of account activity',
     url: '/docs/events',
   },
   {
     title: 'Mail proxy',
-    description: 'Coming soon. A proxied email per connection, as the blog describes it.',
+    description: 'Coming soon. A separate email address for each site.',
     url: '/docs/mail-proxy',
   },
   {
     title: 'Janus IAM skill',
-    description: 'Agent skill SKILL.md, Apache-2.0, version 1.1.',
+    description: 'Helps AI assistants answer questions about Janus',
     url: '/docs/skills',
   },
   {
     title: 'Domus',
-    description: 'The Janus account portal and event worker.',
+    description: 'Your Janus account portal',
     url: '/docs/domus',
   },
   {
     title: 'Media kit',
-    description: 'Two sample images: pieuvre.jpg and paresseux.png.',
+    description: 'Sample images of the Janus characters',
     url: '/docs/media-kit',
   },
 ] as const;
