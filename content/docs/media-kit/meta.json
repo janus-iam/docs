@@ -1,6 +1,6 @@
 {
   "title": "Media kit",
-  "description": "Two sample images in janus-iam/media-kit.",
+  "description": "Sample images of the Janus characters",
   "icon": "Images",
   "root": true,
   "pages": ["index"]

@@ -1,6 +1,6 @@
 {
   "title": "Janus IAM skill",
-  "description": "The janus-iam-skill agent skill.",
+  "description": "Helps AI assistants answer questions about Janus",
   "icon": "BookOpen",
   "root": true,
   "pages": ["index"]

@@ -1,6 +1,6 @@
 {
   "title": "Container",
-  "description": "The Janus Keycloak image",
+  "description": "The version of Keycloak that Janus runs",
   "icon": "Container",
   "root": true,
   "pages": ["index"]

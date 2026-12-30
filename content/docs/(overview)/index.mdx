@@ -1,22 +1,22 @@
 ---
 title: Overview
-description: Components of the Janus ecosystem and where each one is documented.
+description: The parts that make up Janus and where to read about each one.
 ---
 
-Janus is an identity platform built on Keycloak. The pieces below are the repositories and products that make up the public ecosystem. Keycloak itself is the underlying IdP — configuration lives in KaC, and the runtime image lives in Container.
+Janus is an identity platform: one account to sign in to the services you use. It is built on [Keycloak](https://www.keycloak.org), an open-source sign-in system. This page lists the parts that make up Janus.
 
 ## Components
 
 | Component | Description | Docs |
 | --- | --- | --- |
-| [Domus](/docs/domus) | Account portal (Go and React) with Keycloak sign-in, plus a NATS event worker. | Available |
+| [Domus](/docs/domus) | Your account portal, where you manage your Janus account. | Available |
 | Docs | This documentation site ([janus-iam/docs](https://github.com/janus-iam/docs)). | — |
-| [KaC](/docs/kac) | OpenTofu configuration for Keycloak realms, a read-only master account, and public PKCE clients. | Available |
-| [Container](/docs/container) | The Keycloak image Janus runs, including the Kete listener and disabled features. | Available |
-| [Identicons](/docs/identicon) | Deterministic SVG identicons: Rust engine, WebAssembly bindings, and an HTTP API. | Available |
-| [Media kit](/docs/media-kit) | Sample brand images in [janus-iam/media-kit](https://github.com/janus-iam/media-kit). | Available |
-| [Janus IAM skill](/docs/skills) | Agent skill (`SKILL.md`) for questions about Janus IAM. | Available |
-| [Events](/docs/events) | Keycloak events via Kete into NATS JetStream, then ClickHouse or Domus. | Available |
-| [Mail proxy](/docs/mail-proxy) | Proxied email per connection, as described in the blog. | Coming soon |
+| [KaC](/docs/kac) | The settings behind Janus sign-in, kept in the open. | Available |
+| [Container](/docs/container) | The version of Keycloak that Janus runs. | Available |
+| [Identicons](/docs/identicon) | Generated pictures that always look the same for the same person. | Available |
+| [Media kit](/docs/media-kit) | Sample brand images. | Available |
+| [Janus IAM skill](/docs/skills) | Helps AI assistants answer questions about Janus. | Available |
+| [Events](/docs/events) | How Janus keeps track of account activity. | Available |
+| [Mail proxy](/docs/mail-proxy) | A separate email address for each site you connect to. | Coming soon |
 
-Governance notes on realms, disabled features, and data location live under [Governance](/governance).
+To learn how Janus is run and where data is kept, see [Governance](/governance).
