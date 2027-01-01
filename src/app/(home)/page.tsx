@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Separator } from '@janus-iam/ui/components/separator';
-import { accountSignupUrl } from '@/lib/shared';
+import { domusUrl } from '@/lib/shared';
 import { blog } from '@/lib/source';
 
 const dateFormat = new Intl.DateTimeFormat('en', {
@@ -85,7 +85,7 @@ export default function HomePage() {
 
         <div className="mt-12 flex flex-wrap items-center gap-8 animate-[fade-up_0.8s_ease_0.18s_both]">
           <a
-            href={accountSignupUrl}
+            href={domusUrl}
             className="group inline-flex items-center gap-3 text-sm font-medium tracking-wide"
           >
             <span className="border-b border-neutral-950 pb-0.5 transition-opacity group-hover:opacity-60">
