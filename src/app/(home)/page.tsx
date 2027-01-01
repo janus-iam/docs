@@ -72,13 +72,13 @@ export default function HomePage() {
   return (
     <div className="relative flex flex-1 flex-col">
       <section className="relative mx-auto flex w-full max-w-5xl flex-col justify-center px-6 pb-20 pt-16 md:min-h-[78vh] md:px-10 md:pb-28 md:pt-24">
-        <p className="mb-6 animate-[fade-up_0.7s_ease_both] text-sm font-medium tracking-wide text-neutral-400">
+        <p className="mb-6 animate-[fade-up_0.7s_ease_both] text-sm font-medium tracking-wide text-muted-foreground">
           Janus
         </p>
         <h1 className="max-w-3xl animate-[fade-up_0.8s_ease_0.05s_both] text-[clamp(2.75rem,8vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
           Your identity. No single owner.
         </h1>
-        <p className="mt-8 max-w-lg animate-[fade-up_0.8s_ease_0.12s_both] text-base leading-relaxed text-neutral-500 md:text-lg">
+        <p className="mt-8 max-w-lg animate-[fade-up_0.8s_ease_0.12s_both] text-base leading-relaxed text-muted-foreground md:text-lg">
           A worldwide platform — sovereign, vendor-neutral, built so people and organizations
           keep hold of who they are online.
         </p>
@@ -88,7 +88,7 @@ export default function HomePage() {
             href={domusUrl}
             className="group inline-flex items-center gap-3 text-sm font-medium tracking-wide"
           >
-            <span className="border-b border-neutral-950 pb-0.5 transition-opacity group-hover:opacity-60">
+            <span className="border-b border-foreground pb-0.5 transition-opacity group-hover:opacity-60">
               Create your account now and benefit from an ecosystem later
             </span>
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
@@ -97,22 +97,22 @@ export default function HomePage() {
           </a>
           <Link
             href="/docs"
-            className="text-sm font-medium tracking-wide text-neutral-400 transition-colors hover:text-neutral-950"
+            className="text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground"
           >
             Guides
           </Link>
         </div>
       </section>
 
-      <Separator className="bg-neutral-950/10" />
+      <Separator className="bg-border" />
 
       <section className="relative">
         <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-10 md:py-28">
           <div>
-            <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
+            <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
               The idea
             </h2>
-            <p className="mt-6 max-w-sm text-2xl font-medium leading-snug tracking-tight text-neutral-950 md:text-3xl">
+            <p className="mt-6 max-w-sm text-2xl font-medium leading-snug tracking-tight text-foreground md:text-3xl">
               Belong everywhere. Belong to no one vendor.
             </p>
           </div>
@@ -120,17 +120,17 @@ export default function HomePage() {
             {pillars.map((pillar, index) => (
               <li
                 key={pillar.title}
-                className="group border-b border-neutral-950/10 py-6 first:border-t first:border-neutral-950/10"
+                className="group border-b border-border py-6 first:border-t first:border-border"
               >
                 <div className="flex items-baseline justify-between gap-6">
-                  <p className="text-xl font-medium tracking-tight text-neutral-950 md:text-2xl">
+                  <p className="text-xl font-medium tracking-tight text-foreground md:text-2xl">
                     {pillar.title}.
                   </p>
-                  <span className="shrink-0 text-xs tabular-nums text-neutral-300">
+                  <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-neutral-500">
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
                   {pillar.description}
                 </p>
               </li>
@@ -139,15 +139,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Separator className="bg-neutral-950/10" />
+      <Separator className="bg-border" />
 
       <section id="ecosystem" className="relative scroll-mt-24">
         <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-10 md:py-28">
           <div>
-            <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
+            <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
               Ecosystem
             </h2>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-500">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               The open parts of Janus — home, seals, mail, shape, runtime, and memory.
             </p>
           </div>
@@ -156,17 +156,17 @@ export default function HomePage() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group flex flex-col gap-2 border-b border-neutral-950/10 py-6 transition-colors first:border-t first:border-neutral-950/10 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
+                  className="group flex flex-col gap-2 border-b border-border py-6 transition-colors first:border-t first:border-border sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
                 >
                   <div className="min-w-0">
-                    <span className="text-2xl font-medium tracking-tight text-neutral-300 transition-colors duration-300 group-hover:text-neutral-950 md:text-3xl">
+                    <span className="text-2xl font-medium tracking-tight text-muted-foreground transition-colors duration-300 group-hover:text-foreground md:text-3xl">
                       {item.title}.
                     </span>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-neutral-400 transition-colors duration-300 group-hover:text-neutral-500">
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
                   </div>
-                  <span className="shrink-0 text-xs tabular-nums text-neutral-300 transition-colors duration-300 group-hover:text-neutral-500">
+                  <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </Link>
@@ -176,12 +176,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Separator className="bg-neutral-950/10" />
+      <Separator className="bg-border" />
 
       <section className="relative">
         <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:px-10 md:py-28">
           <div>
-            <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
+            <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
               Held in the open
             </h2>
             <p className="mt-6 max-w-sm text-2xl font-medium leading-snug tracking-tight md:text-3xl">
@@ -192,7 +192,7 @@ export default function HomePage() {
                 href="/governance"
                 className="group inline-flex items-center gap-3 text-sm font-medium tracking-wide"
               >
-                <span className="border-b border-neutral-950 pb-0.5 transition-opacity group-hover:opacity-60">
+                <span className="border-b border-foreground pb-0.5 transition-opacity group-hover:opacity-60">
                   Governance
                 </span>
                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
@@ -201,7 +201,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="https://github.com/janus-iam"
-                className="text-sm font-medium tracking-wide text-neutral-400 transition-colors hover:text-neutral-950"
+                className="text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground"
               >
                 github.com/janus-iam
               </Link>
@@ -210,17 +210,17 @@ export default function HomePage() {
           <div>
             <div className="flex flex-col gap-4">
               <div className="flex items-end justify-between gap-4">
-                <h3 className="text-xs font-medium uppercase tracking-[0.28em] text-neutral-400">
+                <h3 className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
                   Journal
                 </h3>
                 <Link
                   href="/blog"
-                  className="text-sm font-medium tracking-wide text-neutral-400 transition-colors hover:text-neutral-950"
+                  className="text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground"
                 >
                   All posts
                 </Link>
               </div>
-              <Separator className="bg-neutral-950/10" />
+              <Separator className="bg-border" />
             </div>
             <ul className="flex flex-col">
               {posts.map((post) => {
@@ -229,13 +229,13 @@ export default function HomePage() {
                   <li key={post.url}>
                     <Link
                       href={post.url}
-                      className="group flex flex-col gap-2 border-b border-neutral-950/10 py-6 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                      className="group flex flex-col gap-2 border-b border-border py-6 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
                     >
-                      <p className="text-lg font-medium tracking-tight text-neutral-950 transition-opacity group-hover:opacity-60 md:text-xl">
+                      <p className="text-lg font-medium tracking-tight text-foreground transition-opacity group-hover:opacity-60 md:text-xl">
                         {post.data.title}
                       </p>
                       {!Number.isNaN(parsed) && (
-                        <time className="shrink-0 text-xs tabular-nums text-neutral-400">
+                        <time className="shrink-0 text-xs tabular-nums text-muted-foreground">
                           {dateFormat.format(parsed)}
                         </time>
                       )}
@@ -248,7 +248,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Separator className="bg-neutral-950/10" />
+      <Separator className="bg-border" />
 
       <section className="relative">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16 md:flex-row md:items-end md:justify-between md:px-10 md:py-20">
@@ -256,7 +256,7 @@ export default function HomePage() {
             <p className="text-[clamp(2.5rem,8vw,4.5rem)] font-semibold leading-none tracking-[-0.05em]">
               Look closer.
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-500">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Guides, public notes, and writing from the project — beside everything we keep open.
             </p>
           </div>
@@ -265,7 +265,7 @@ export default function HomePage() {
               href="/docs"
               className="group inline-flex items-center gap-3 text-sm font-medium tracking-wide"
             >
-              <span className="border-b border-neutral-950 pb-0.5 transition-opacity group-hover:opacity-60">
+              <span className="border-b border-foreground pb-0.5 transition-opacity group-hover:opacity-60">
                 Read the guides
               </span>
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
@@ -274,7 +274,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/blog"
-              className="text-sm font-medium tracking-wide text-neutral-400 transition-colors hover:text-neutral-950"
+              className="text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground"
             >
               Read the journal
             </Link>
